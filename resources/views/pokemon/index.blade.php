@@ -7,6 +7,8 @@
         </h2>
     </x-slot>
 
+    <livewire:pokemon-search />
+
     
 
 </x-app-layout>
