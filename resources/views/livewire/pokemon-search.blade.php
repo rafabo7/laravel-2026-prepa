@@ -1,4 +1,4 @@
-<div class="max-w-7xl mx-auto p-4">
+<div class="max-w-7xl mx-auto p-4 dark:text-blue-50">
 
   <!-- searchbar and clear button -->
   <section class="flex items-center gap-2 mb-4">
@@ -6,12 +6,21 @@
       wire:model.live.debounce.300ms="search"
       type="text" 
       placeholder="Buscar..." 
-      class="flex-1 border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      class="flex-1 border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
     />
+
+    
     <button class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300">
       Clear
     </button>
+
   </section>
+  <div >
+    <label class="text-xl "  for="filter"> Search by type
+      <input type="checkbox" wire:model="byType" id="filter">
+    </label>
+  </div>
+
 
   <!-- import random button in red horizontal center -->
   <div class="flex justify-center mb-6">
@@ -28,7 +37,7 @@
     @forelse ($pokemons as $pokemon)
         <livewire:pokemon-card :$pokemon :key="$pokemon->id" />
     @empty
-        <p class="dark:text-blue-50" >Pues no hay pokemons... que disgutazo, ¿ya me desvelao?</p>
+        <p class="" >Pues no hay pokemons... que disgutazo, ¿ya me desvelao?</p>
     @endforelse
     
 

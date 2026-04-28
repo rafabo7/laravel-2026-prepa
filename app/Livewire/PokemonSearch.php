@@ -12,11 +12,13 @@ class PokemonSearch extends Component
     public Collection $pokemons;
 
     public string $search = '';
+    public bool $byType = false;
 
     public function mount(PokemonRepository $pokeRepo)
     {
         $this->pokemons = $pokeRepo->all();
         $this->search = '';
+        $this->byType = false;
     }
 
     public function importRandomPokemon( PokemonImporterService $importer, PokemonRepository $pokeRepo )
@@ -28,7 +30,13 @@ class PokemonSearch extends Component
 
     public function updatedSearch(PokemonRepository $pokeRepo)
     {
-        $this->pokemons = $pokeRepo->search($this->search);
+        if ($this->byType) {
+            $this->pokemons = $pokeRepo->searchByType($this->search);
+
+        } else {
+
+            $this->pokemons = $pokeRepo->searchByName($this->search);
+        }
     }
 
     
