@@ -34,7 +34,7 @@ class PokemonImporterService
             ['name' => $data['name']],
             [
                 'name' => $data['name'],
-                'sprite' => $data['srpite'],
+                'sprite' => $data['sprite'],
                 'height' => $data['height'],
                 'weight' => $data['weight'],
                 'type_id' => $type->id,
