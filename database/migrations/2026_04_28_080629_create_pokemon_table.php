@@ -15,7 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('sprite');
-            $table->string('gen');
+            $table->int('height');
+            $table->int('weight');
             $table->foreignId('type_id')->constrained('pokemon_types', 'id');
             $table->timestamps();
         });

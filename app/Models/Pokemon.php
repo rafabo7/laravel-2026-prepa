@@ -11,7 +11,8 @@ class Pokemon extends Model
     protected $fillable = [
         'name',
         'sprite',
-        'gen',
+        'height',
+        'weight',
         'type_id'
     ];
 
