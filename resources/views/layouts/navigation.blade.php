@@ -2,7 +2,7 @@
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
-            <div class="flex">
+            <div class="flex grow">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}">
@@ -19,7 +19,7 @@
                         Pokemon
                     </x-nav-link>
                 </div>
-            </div>
+            </div>            
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
@@ -53,6 +53,12 @@
                         </form>
                     </x-slot>
                 </x-dropdown>
+            </div>
+
+            <div class="  flex items-center justify-center text-3xl" >                
+                <a class="block" href="{{ route('theme', request()->cookie('theme') === 'light' ? 'dark' : 'light' ) }}">
+                    {{ request()->cookie('theme') === 'light' ? '🌙' : '☀️' }}
+                </a>
             </div>
 
             <!-- Hamburger -->
