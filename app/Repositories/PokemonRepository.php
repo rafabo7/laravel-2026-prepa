@@ -18,17 +18,24 @@ class PokemonRepository
         return Pokemon::with('type')->latest()->get();
     }
 
-    public function searchByName(string $name) 
+    public function queryByName(string $name) 
     {
-        return Pokemon::with('type')->where('name', 'like', '%'.$name.'%')->get();
+        return Pokemon::with('type')->where('name', 'like', '%'.$name.'%');
     }
 
-    public function searchByType(string $type) 
+    public function queryByType(string $type) 
     {   
           
         return Pokemon::with('type')->whereHas('type', function ($query) use ($type) {
             $query->where('name', 'like', '%'.$type.'%');
-        })->get();
+        });
+    }
+
+    public function search( string $query, bool $byType )
+    {
+        $result = $byType ? $this->queryByType($query) : $this->queryByName($query) ;
+        return $result->latest()->paginate(6);
+
     }
 
 

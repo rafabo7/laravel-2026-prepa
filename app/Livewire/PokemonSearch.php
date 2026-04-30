@@ -4,45 +4,49 @@ namespace App\Livewire;
 
 use App\Repositories\PokemonRepository;
 use App\Services\PokemonImporterService;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class PokemonSearch extends Component
 {
-    public Collection $pokemons;
+    use WithPagination;
 
     public string $search = '';
     public bool $byType = false;
 
-    public function mount(PokemonRepository $pokeRepo)
+    public function mount()
     {
-        $this->pokemons = $pokeRepo->all();
+        
         $this->search = '';
         $this->byType = false;
     }
 
-    public function importRandomPokemon( PokemonImporterService $importer, PokemonRepository $pokeRepo )
+    public function importRandomPokemon( PokemonImporterService $importer )
     {
         $id = rand(1, 151);
         $importer->importSinglePokemon($id);
-        $this->pokemons = $pokeRepo->all();        
+        
     }
 
-    public function updatedSearch(PokemonRepository $pokeRepo)
+    public function updatedSearch()
     {
-        if ($this->byType) {
-            $this->pokemons = $pokeRepo->searchByType($this->search);
+        $this->resetPage();
+    }
 
-        } else {
-
-            $this->pokemons = $pokeRepo->searchByName($this->search);
-        }
+    public function cleanSearch()
+    {
+        $this->reset('search');
     }
 
     
-    public function render( )
+    public function render( PokemonRepository $pokeRepo )
     {
+        $pokemons = $pokeRepo->search( $this->search, $this->byType );
         
-        return view('livewire.pokemon-search');
+        return view('livewire.pokemon-search', [
+            'pokemons' => $pokemons
+        ]);
     }
 }
