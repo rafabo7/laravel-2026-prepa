@@ -2,17 +2,30 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\MealResource;
 use App\Models\Meal;
+use App\Repositories\MealRepository;
 use Illuminate\Http\Request;
 
 class MealController extends Controller
 {
+    public function __construct(
+        private MealRepository $mealRepo
+    ) {}
+
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+
+        if ($request->filled('name')) {
+            $meals = $this->mealRepo->getByName(strtolower($request->name));
+        } else {
+            $meals = $this->mealRepo->all();
+        }
+
+        return MealResource::collection($meals);
     }
 
     /**
@@ -28,7 +41,7 @@ class MealController extends Controller
      */
     public function show(Meal $meal)
     {
-        //
+        return new MealResource($meal);
     }
 
     /**
