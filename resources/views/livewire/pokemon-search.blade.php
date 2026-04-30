@@ -10,7 +10,7 @@
     />
 
     
-    <button class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300">
+    <button wire:click="cleanSearch"  class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300">
       Clear
     </button>
 
@@ -43,5 +43,8 @@
 
     
   </section>
+  <div class="mt-3" >
+    {{ $pokemons->links() }}
+  </div>
 
 </div>
